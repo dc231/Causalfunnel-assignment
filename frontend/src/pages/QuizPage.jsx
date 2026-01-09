@@ -68,8 +68,8 @@ const QuizPage = () => {
     const isLastQuestion = currentQuestionIndex === questions.length - 1;
 
     return (
-        <div className="min-h-screen bg-gray-50 p-4 md:p-8">
-            <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-4 gap-6">
+        <div className="min-h-screen bg-gray-50 p-4 flex flex-col justify-center">
+            <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-4 gap-4 w-full">
                 
                 {/* Main Quiz Area */}
                 <div className="lg:col-span-3 space-y-6">
@@ -82,20 +82,21 @@ const QuizPage = () => {
                     </div>
 
                     {/* Question Card */}
+                <div
                     key={currentQuestionIndex}
-                    <div className="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-gray-200 min-h-[400px] flex flex-col animate-fade-in">
-                        <h2 className="text-xl md:text-2xl font-semibold text-gray-800 mb-8 leading-relaxed">
+                    className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 flex flex-col animate-fade-in">
+                        <h2 className="text-lg md:text-xl font-semibold text-gray-800 mb-6 leading-snug">
                             {decodeHTML(currentQuestion.question)}
                         </h2>
 
-                        <div className="grid grid-cols-1 gap-4 mb-8">
+                        <div className="grid grid-cols-1 gap-3 mb-6">
                             {shuffledAnswers.map((answer, idx) => {
                                 const isSelected = userAnswers[currentQuestionIndex] === answer;
                                 return (
                                     <button
                                         key={idx}
                                         onClick={() => selectAnswer(answer)}
-                                        className={`p-4 text-left rounded-lg border-2 transition-all duration-200 hover:border-indigo-300 hover:bg-indigo-50
+                                        className={`p-3 text-left rounded-lg border-2 transition-all duration-200 hover:border-indigo-300 hover:bg-indigo-50
                                             ${isSelected 
                                                 ? 'border-primary bg-indigo-50 ring-1 ring-primary' 
                                                 : 'border-gray-200 bg-white'
