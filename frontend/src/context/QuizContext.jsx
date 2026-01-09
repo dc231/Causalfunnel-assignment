@@ -40,9 +40,9 @@ export const QuizProvider = ({ children }) => {
     };
 
     // Start Quiz
-    const startQuiz = (userEmail) => {
+    const startQuiz = async (userEmail) => {
         setEmail(userEmail);
-        fetchQuestions();
+        await fetchQuestions();
     };
 
     // Handle Navigation
