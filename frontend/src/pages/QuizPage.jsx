@@ -82,7 +82,8 @@ const QuizPage = () => {
                     </div>
 
                     {/* Question Card */}
-                    <div className="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-gray-200 min-h-[400px] flex flex-col">
+                    key={currentQuestionIndex}
+                    <div className="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-gray-200 min-h-[400px] flex flex-col animate-fade-in">
                         <h2 className="text-xl md:text-2xl font-semibold text-gray-800 mb-8 leading-relaxed">
                             {decodeHTML(currentQuestion.question)}
                         </h2>
