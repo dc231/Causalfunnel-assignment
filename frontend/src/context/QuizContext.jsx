@@ -6,6 +6,7 @@ const QuizContext = createContext();
 export const useQuiz = () => useContext(QuizContext);
 
 export const QuizProvider = ({ children }) => {
+    const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
     const [email, setEmail] = useState('');
     const [questions, setQuestions] = useState([]);
     const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -26,7 +27,7 @@ export const QuizProvider = ({ children }) => {
     const fetchQuestions = async () => {
         setLoading(true);
         try {
-            const response = await axios.get('http://localhost:5000/api/questions');
+            const response = await axios.get(`${API_URL}/api/questions`);
             if (response.data.results) {
                 setQuestions(response.data.results);
                 setQuizStatus('active');
@@ -98,7 +99,7 @@ export const QuizProvider = ({ children }) => {
         };
 
         try {
-            await axios.post('http://localhost:5000/api/submit', payload);
+            await axios.post(`${API_URL}/api/submit`, payload);
         } catch (error) {
             console.error("Error submitting result:", error);
         }
